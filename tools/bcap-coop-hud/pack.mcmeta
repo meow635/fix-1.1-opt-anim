@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "min_format": [121, 0],
+    "max_format": [121, 0],
+    "description": "BCAP Coop HUD: общие достижения BCAP и боссбар «Выполнено N из 1243»"
+  }
+}
