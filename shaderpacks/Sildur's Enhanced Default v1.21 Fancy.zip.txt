@@ -1,0 +1,11 @@
+#Tue Dec 29 13:27:11 GMT+04:00 2026
+Fog=false
+Godrays=false
+Motionblur=true
+Refractions=false
+SSAO=false
+TAA=false
+grays_quality=1
+shadowDistance=90.0
+shadowMapResolution=1024
+skyReflection=false

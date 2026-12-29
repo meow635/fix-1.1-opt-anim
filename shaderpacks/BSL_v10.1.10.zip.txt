@@ -1,0 +1,2 @@
+#Tue Dec 29 12:06:57 GMT+04:00 2026
+shadowMapResolution=1024

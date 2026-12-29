@@ -1,0 +1,159 @@
+# Fix 1.1 — Optimization & Animations (Minecraft 26.3 · Fabric)
+
+Клиентская часть сборки **fix 1.1** из Modrinth App: только оптимизация, анимации, визуальные эффекты, ресурспаки и шейдеры. Без контентных модов и без звуковых модов — для стабильного FPS и приятной картинки в Prism Launcher.
+
+| Параметр | Значение |
+|---|---|
+| Minecraft | **26.3** |
+| Загрузчик | **Fabric Loader 0.20.1** |
+| Java | **Java 25** |
+| Модов в клиенте | **39** |
+| Ресурспаков | **8** |
+| Шейдерпаков | **5** (опционально) |
+| Модов для сервера | **5** (отдельная папка `server-mods/`) |
+| Исходный профиль | Modrinth App → `fix 1.1 1.0.0` |
+
+> Это персональная резервная копия для личного использования. Права на моды, ресурспаки и шейдеры принадлежат их авторам — не выкладывай содержимое в публичный доступ.
+
+## Структура
+
+```
+.
+├── mods/            # 39 модов для клиента
+├── resourcepacks/   # 8 ресурспаков
+├── shaderpacks/     # 5 шейдеров + метаданные
+├── config/          # настройки выбранных модов из исходного профиля
+├── server-mods/     # 5 модов только для выделенного сервера
+├── install-to-prism.ps1
+└── README.md
+```
+
+## Быстрая установка в Prism Launcher
+
+1. Создай инстанс: **Add Instance** → Minecraft **26.3** → **Fabric** → Loader **0.20.1**.
+2. Укажи **Java 25** (Settings → Java) и 4–5 ГБ ОЗУ (на ПК с 8 ГБ хватает 5120 МБ).
+3. Закрой Prism (не обязательно, но так надёжнее) и запусти скрипт из корня репозитория:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-to-prism.ps1 -InstanceName "Fix 1.1 Opt Anim 26.3"
+```
+
+Скрипт найдёт папку инстанса в `%APPDATA%\PrismLauncher\instances`, скопирует `mods`, `resourcepacks`, `shaderpacks` и `config`. Если имя инстанса другое — передай его в `-InstanceName` или укажи полный путь в `-InstancePath`.
+
+### Вручную
+
+1. ПКМ по инстансу → **Folder → Minecraft folder** (папка `minecraft`, где лежат `mods`, `config`, `saves`).
+2. Скопируй с заменой:
+   - `mods\*` → `minecraft\mods\`
+   - `resourcepacks\*` → `minecraft\resourcepacks\`
+   - `shaderpacks\*` → `minecraft\shaderpacks\`
+   - `config\*` → `minecraft\config\` (опционально; это настройки выбранных модов)
+3. **`server-mods\` в клиент не копируй** — только на сервер.
+4. Запусти игру и включи ресурспаки (порядок ниже).
+
+## Ресурспаки
+
+Порядок сверху вниз (сверху — высший приоритет, снизу — `Default`):
+
+1. `Default-Dark-Mode-26.3-2026.9.0.zip`
+2. `Enchantment Outlines.zip`
+3. `Weskerson's 3D Items.zip`
+4. `FreshAnimations_v1.11.2_26.1+.zip`
+5. `FA+Player-v1.1.zip`
+6. `Icons v.1.14.zip`
+7. `HyperPunchy-v2.8.zip`
+8. `Punchy!` — встроенный пак от мода Punchy (не файл)
+
+`Nature X 26.0.1.zip` лежит в папке, но в исходном профиле был выключен — включай по желанию. Для Fresh Animations нужны EMF + ETF — они уже в `mods/`.
+
+## Шейдеры (опционально)
+
+В папке: BSL, Photon, RedHat, Sildur's Enhanced Default, Sildur's Vibrant Shaders. Выбираются в Параметры → Настройки графики → Shader Packs (Iris). Шейдеры не обязательны и снижают FPS; Sildur's-паки старых версий могут не работать на 26.3 — при чёрном экране/краше просто отключи шейдер.
+
+## Содержимое
+
+### Оптимизация (12)
+
+- `sodium-fabric-0.9.2+mc26.3.jar`
+- `sodium-extra-fabric-0.9.5+mc26.3.jar`
+- `lithium-fabric-0.26.3+mc26.3.jar`
+- `c2me-fabric-mc26.3-0.4.2-alpha.0.119.jar`
+- `ImmediatelyFast-Fabric-1.17.1+26.3.jar`
+- `entityculling-fabric-1.12.1-mc26.3.jar`
+- `moreculling-fabric-26.3-1.9.1.jar`
+- `ferritecore-9.0.0-fabric.jar`
+- `modernfix-5.27.20-build.2.jar`
+- `fabric-api-0.166.2+26.3.jar` — обязательная база
+- `cloth-config-fabric-26.3.159.jar` — библиотека (More Culling)
+- `modmenu-21.0.1.jar` — меню настроек модов
+
+### Анимации, визуал, эффекты и UI (27)
+
+Анимации и модели:
+- `entity_model_features-3.3.12-26.3-fabric.jar` (EMF)
+- `entity_texture_features-7.2.7-26.3-fabric.jar` (ETF)
+- `animatica-0.6.3+26.3.jar`
+- `continuity-3.0.1+26.3.jar`
+- `notenoughanimations-fabric-1.12.7-mc26.3.jar`
+- `skinlayers3d-fabric-1.11.4-mc26.3.jar`
+- `fwa+26.3-1.3.7.jar` (Fancy World Animations)
+- `punchy-3.2b-fabric-26.3.jar`
+- `punchy_puppies-2.0.5-fabric-26.3.jar`
+- `AdvancementPlaques-26.3-fabric-1.7.3.jar` + `Iceberg-26.3-fabric-1.4.3.1.jar`
+- `explosive-enhancement-1.4.2-26.2.jar`
+
+Эффекты и атмосфера:
+- `iris-fabric-1.11.7+mc26.3.jar` — поддержка шейдеров
+- `lambdynamiclights-4.13.0+26.3.jar`
+- `particlerain-4.0.3+26.3-fabric.jar`
+- `particular-26.3-Fabric-1.6.1.jar` + `baguettelib-26.3-Fabric-2.0.8.jar` + `ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar`
+- `wakes-0.7.3+26.3.jar`
+- `SubtleEffects-fabric-26.3-1.15.2.jar` + `fzzy_config-0.7.7+fix3+26.3.jar` + `fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar`
+
+Интерфейс и анимации UI:
+- `chatanimation-fabric-1.3.5+mc26.3.jar`
+- `easegui-fabric-1.0.0+26.3.jar`
+- `dark-loading-screen-1.6.20.jar`
+- `immersiveui-fabric-26.3-0.3.7+26.3.jar` + `shatterlib-fabric-0.7.0-beta.5+26.3.jar`
+
+### Звуковые моды — удалены
+
+`AmbientSounds`, `CreativeCore`, `CoolRain`, `Sound Physics Remastered` и ресурспак `Vocal Villagers` в сборку не входят. В `SubtleEffects` осталась пара едва заметных звуков внутри визуального мода — если они принципиально не нужны, удали и его.
+
+### Не включено (контент и геймплей)
+
+Terralith, Tectonic, Incendium, CTOV, Ecologics, Naturalist, Cosy Critters, Variants & Ventures, Advanced Netherite, FallingTree, Xaero's Minimap/World Map, JEI, Jade, AppleSkin, InvMove, Inventory Profiles Next, Shulker Box Tooltip, ItemBorders, Shoulder Surfing, Zoomify, Packed Packs и их библиотеки. Они меняют контент/геймплей/интерфейс и для совместной игры требуют совпадения у обоих игроков.
+
+### server-mods (5)
+
+`fabric-api-0.166.2+26.3.jar`, `lithium-fabric-0.26.3+mc26.3.jar`, `c2me-fabric-mc26.3-0.4.2-alpha.0.119.jar`, `modernfix-5.27.20-build.2.jar`, `ferritecore-9.0.0-fabric.jar`.
+
+Только для выделенного Fabric-сервера. Клиентские визуальные моды на сервер не ставь. C2ME — alpha; если сервер капризничает, убери его.
+
+## Как играть вместе
+
+**Другу эта сборка не обязательна.** Здесь только клиентские вещи: оптимизация, анимации, визуал и ресурспаки. Друг может зайти с обычным Minecraft 26.3 на сервер 26.3. Сборка нужна ему только если он хочет такую же оптимизацию и анимации. Ресурспаки и шейдеры у каждого свои.
+
+**Чтобы друг не вылетал, когда ты выходишь из игры, нужен отдельный сервер, который живёт без твоего клиента:**
+
+1. **Выделенный Fabric-сервер на твоём ПК (бесплатно).**
+   - Fabric Installer → Minecraft 26.3 → Loader 0.20.1 → Server, установи в пустую папку, Java 25.
+   - В `mods` сервера положи содержимое `server-mods/`.
+   - Запусти первый раз, поставь `eula=true` в `eula.txt`, в `server.properties`: `online-mode=true`, `max-players=2`, при желании whitelist.
+   - Ты закрываешь Minecraft — друг остаётся, пока открыто окно сервера и ПК не ушёл в сон. Если выключить ПК/закрыть сервер — друг отключится.
+   - Сам заходишь на `localhost`, друг — на твой внешний IP:25565 (проброс TCP 25565 + брандмауэр Windows) или через **playit.gg / Radmin VPN / Tailscale**, если проброс недоступен.
+
+2. **Арендованный сервер / VPS (работает 24/7 без твоего ПК).**
+   - Платный хостинг с Fabric 26.3 (BisectHosting, Shockbyte, PebbleHost и аналоги) или VPS: загружаешь `server-mods/`, запускаешь, оба заходите.
+   - Бесплатный Aternos: очередь/лимиты и сон, когда все вышли, но пока играет хотя бы один — сервер работает.
+   - **Minecraft Realms**: официально, платно, просто, сервер не зависит от твоего ПК. Но это ванильный сервер: клиентская оптимизация/анимации обычно работают, а серверные Fabric-моды — нет.
+
+3. **LAN / e4mc / Essential / World Host — не подходят под условие.** Друг сможет играть только пока ты в мире; закрыл игру — сервер исчез.
+
+## Если что-то пошло не так
+
+- Проверь лог инстанса (`minecraft/logs/latest.log`): должно быть `Loading Minecraft 26.3 with Fabric Loader 0.20.1`.
+- Убедись, что стоит **Java 25**, а не 21.
+- Если игра падает после включения шейдера — отключи шейдеры и запусти без них.
+- Если Prism не видит Fabric Loader 0.20.1 — обнови Prism и нажми Refresh в списке версий.
+- Не копируй `server-mods/` в клиент.
