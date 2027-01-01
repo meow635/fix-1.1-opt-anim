@@ -150,7 +150,7 @@ powershell -ExecutionPolicy Bypass -File .\install-to-prism.ps1 -InstanceName "F
 
 Эффекты и атмосфера:
 - `iris-fabric-1.11.7+mc26.3.jar` — поддержка шейдеров
-- `lambdynamiclights-4.13.0+26.3.jar`
+- `lambdynamiclights-4.13.0+26.3.jar` — динамический свет: факел/фонарь в руке, выброшенные предметы и сущности светятся. Включён в конфиге `config\lambdynlights.toml` (`mode = "fancy"`, `self = true`, `entities = true`); если свет пропал — проверь эти строки или меню настроек мода (Mod Menu → LambDynamicLights)
 - `particlerain-4.0.3+26.3-fabric.jar`
 - `particular-26.3-Fabric-1.6.1.jar` + `baguettelib-26.3-Fabric-2.0.8.jar` + `ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar`
 - `wakes-0.7.3+26.3.jar`
